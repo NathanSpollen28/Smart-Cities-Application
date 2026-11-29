@@ -38,6 +38,10 @@ public class RoadIssue extends Issue {
         return super.displayDetails()+"\nRoad Code: "+roadCode+"\nRoad Type: "+roadType;
     
     }
+    @Override
+    public String toFileString() {
+        return "Road," + super.toFileString() + "," + roadCode + "," + roadType;
+    }
     
     
 }

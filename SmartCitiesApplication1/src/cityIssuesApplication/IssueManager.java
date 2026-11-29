@@ -4,6 +4,12 @@
  */
 package cityIssuesApplication;
 import java.util.ArrayList;
+import java.io.PrintWriter;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.Scanner;
 
 /**
  *
@@ -12,8 +18,23 @@ import java.util.ArrayList;
 public class IssueManager {
     private ArrayList<Issue> issueHolder = new ArrayList<>();
     private int idCounter = 1;
+    public IssueManager() {
+        loadFromFile();
+    }
     public void addIssue(Issue newIssue) {
        issueHolder.add(newIssue);
+       saveToFile();
+    }
+    public void saveToFile() {
+        try {
+            PrintWriter writer = new PrintWriter(new FileWriter("issues.txt"));
+            for (Issue i : issueHolder) {
+                writer.println(i.toFileString());
+            }
+            writer.close();
+        } catch (IOException e) {
+            System.out.println("Error saving: " + e.getMessage());
+        }
     }
     public void deleteIssue(int id) {
         for (Issue i : issueHolder) {
@@ -22,6 +43,7 @@ public class IssueManager {
                 break;
             }
         }
+        saveToFile();
     }
     
 
@@ -48,11 +70,43 @@ public class IssueManager {
 
     return result;
 }
-      public int getNextId() {
-    int current = idCounter;  
-    idCounter = idCounter + 1;
-    return current;          
+    public int getNextId() {
+        int current = idCounter;  
+        idCounter = idCounter + 1;
+        return current;          
+    }
+    public void loadFromFile() {
+    try {
+        Scanner reader = new Scanner(new File("issues.txt"));
+        while (reader.hasNextLine()) {
+            String[] parts = reader.nextLine().split(",");
+
+            String type = parts[0];
+            int id = Integer.parseInt(parts[1]);
+            String name = parts[2];
+            String date = parts[3];
+            String location = parts[4];
+            boolean resolved = Boolean.parseBoolean(parts[5]);
+            String description = parts[6];
+            int code = Integer.parseInt(parts[7]);
+            String extraType = parts[8];
+
+            if (type.equals("Road")) {
+                issueHolder.add(new RoadIssue(id, name, date, location, resolved, description, code, extraType));
+            } else {
+                issueHolder.add(new UrbanIssue(id, name, date, location, resolved, description, code, extraType));
+            }
+
+            if (id >= idCounter) {
+                idCounter = id + 1;
+            }
+        }
+        reader.close();
+    } catch (FileNotFoundException e) {
+        System.out.println("No saved file yet, starting empty.");
+    }
 }
+
 
     
        

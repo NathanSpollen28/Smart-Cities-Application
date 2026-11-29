@@ -8,7 +8,7 @@ package cityIssuesApplication;
  *
  * @author Nathan Spollen
  */
-public class Issue {
+public class Issue  {
     protected int id;
     protected String issueName;
     protected String issueDate;
@@ -92,5 +92,7 @@ public class Issue {
         return "Issue ID: "+id+"\nName: "+issueName+"\nIssue Date: "+issueDate+"\nLocation: "+issueLocation+"\nStatus: "+status+"\nDescription: "+description;
     
     }
-    
+    public String toFileString() {
+    return id + "," + issueName + "," + issueDate + "," + issueLocation + "," + resolved + "," + description;
+}
 }

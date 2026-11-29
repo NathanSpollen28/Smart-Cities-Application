@@ -158,7 +158,11 @@ public class DisplayStatusGUI extends javax.swing.JFrame {
             } 
 
        }
-       loadTable();
+       
+        IssueMenuGUI.issueManager.saveToFile();
+        loadTable();
+    
+
          
     }//GEN-LAST:event_updateBtnActionPerformed
 

@@ -39,6 +39,10 @@ public class UrbanIssue extends Issue{
         return super.displayDetails()+"\nArea Code: "+areaCode+"\nArea Type: "+areaType;
     
     }
+    @Override
+    public String toFileString() {
+        return "Urban," + super.toFileString() + "," + areaCode + "," + areaType;
+    }
 
    
     
