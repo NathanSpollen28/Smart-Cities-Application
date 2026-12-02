@@ -15,16 +15,17 @@ import java.util.Scanner;
  *
  * @author Nathan Spollen
  */
-public class IssueManager {
+public class IssueManager { 
     private ArrayList<Issue> issueHolder = new ArrayList<>();
     private int idCounter = 1;
     public IssueManager() {
-        loadFromFile();
+        loadFromFile(); //calling the stored data 
     }
     public void addIssue(Issue newIssue) {
        issueHolder.add(newIssue);
        saveToFile();
     }
+    //method to save the data inside the array list
     public void saveToFile() {
         try {
             PrintWriter writer = new PrintWriter(new FileWriter("issues.txt"));
@@ -40,13 +41,13 @@ public class IssueManager {
         for (Issue i : issueHolder) {
             if (i.getId() == id) {
                 issueHolder.remove(i);
-                break;
+                break; // exiting the loop as to not create errors 
             }
         }
         saveToFile();
     }
     
-
+   // getting the issue holder as thats where all the deatails are stored 
     public ArrayList<Issue> getIssueHolder() {
         return issueHolder;
     }
@@ -70,11 +71,12 @@ public class IssueManager {
 
     return result;
 }
-    public int getNextId() {
+    public int getNextId() { // the id counter starting at one then with each issue added 1 gets added to the id counter to ensure all issues havea singular id 
         int current = idCounter;  
         idCounter = idCounter + 1;
         return current;          
     }
+    // this reads the data from the file
     public void loadFromFile() {
     try {
         Scanner reader = new Scanner(new File("issues.txt"));

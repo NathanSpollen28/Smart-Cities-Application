@@ -3,10 +3,11 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package cityIssuesApplication;
+import javax.swing.JOptionPane;
 
 /**
  *
- * @author imnat
+ * @author Nathan Spollen 
  */
 public class AddIssueGUI extends javax.swing.JFrame {
     
@@ -221,7 +222,7 @@ public class AddIssueGUI extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void backBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backBtnActionPerformed
-        IssueMenuGUI addScreen = new IssueMenuGUI();
+        IssueMenuGUI addScreen = new IssueMenuGUI(); //bringing you back to the Issue menu 
         addScreen.setVisible(true);
         dispose();
     }//GEN-LAST:event_backBtnActionPerformed
@@ -239,28 +240,32 @@ public class AddIssueGUI extends javax.swing.JFrame {
     }//GEN-LAST:event_typeComboActionPerformed
 
     private void submitBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_submitBtnActionPerformed
-        String issueName = nameField.getText();
-        String issueDate = dateField.getText();
-        String issueLocation = locationField.getText();
-        String description = descriptionArea.getText();
+        //the main peace of code for submitting the issue and adding it to the issue manager 
+        try {
+            String issueName = nameField.getText();
+            String issueDate = dateField.getText();
+            String issueLocation = locationField.getText();
+            String description = descriptionArea.getText();
+
+            if ("Road".equals(typeCombo.getSelectedItem())) { // selecting you issue if its a road issue
+                int roadCode = Integer.parseInt(roadCodeField.getText());
+                int id = IssueMenuGUI.issueManager.getNextId();
+                String roadType = roadTypeField.getText();
+                RoadIssue roadIssue = new RoadIssue(id, issueName, issueDate, issueLocation, false, description, roadCode, roadType);
+                IssueMenuGUI.issueManager.addIssue(roadIssue);
+            } else { // isssue if its a urban issue 
+                int areaCode = Integer.parseInt(areaCodeField.getText());
+                int id = IssueMenuGUI.issueManager.getNextId();
+                String areaType = areaTypeField.getText();
+                UrbanIssue urbanIssue = new UrbanIssue(id, issueName, issueDate, issueLocation, false, description, areaCode, areaType);
+                IssueMenuGUI.issueManager.addIssue(urbanIssue);
+            }
+
+            JOptionPane.showMessageDialog(this, "Issue added!"); //letting the user know they issue has been submitted 
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "Code must be a number."); //Number check 
+        }
         
-        if("Road".equals(typeCombo.getSelectedItem())){
-            int id = IssueMenuGUI.issueManager.getNextId();
-            int roadCode = Integer.parseInt(roadCodeField.getText());
-            String roadType = roadTypeField.getText();
-            RoadIssue roadIssue = new RoadIssue(id,issueName,issueDate,issueLocation,false,description,roadCode,roadType);
-            IssueMenuGUI.issueManager.addIssue(roadIssue);
-            System.out.println(IssueMenuGUI.issueManager.getIssueHolder().size());
-            
-        }
-        else {
-            int id = IssueMenuGUI.issueManager.getNextId();
-            int areaCode = Integer.parseInt(areaCodeField.getText());
-            String areaType = areaTypeField.getText();
-            UrbanIssue urbanIssue = new UrbanIssue(id, issueName, issueDate, issueLocation, false, description, areaCode, areaType);
-            IssueMenuGUI.issueManager.addIssue(urbanIssue);
-            System.out.println(IssueMenuGUI.issueManager.getIssueHolder().size());
-        }
         
     
             

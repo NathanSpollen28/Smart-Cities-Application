@@ -3,10 +3,11 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package cityIssuesApplication;
+import javax.swing.JOptionPane;
 
 /**
  *
- * @author imnat
+ * @author Nathan Spollen
  */
 public class SearchDeleteGUI extends javax.swing.JFrame {
     
@@ -120,7 +121,7 @@ public class SearchDeleteGUI extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-
+//bring you back to the issue menu 
     private void backBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backBtnActionPerformed
         IssueMenuGUI addScreen = new IssueMenuGUI();
         addScreen.setVisible(true);
@@ -128,18 +129,26 @@ public class SearchDeleteGUI extends javax.swing.JFrame {
     }//GEN-LAST:event_backBtnActionPerformed
 
     private void searchBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchBtnActionPerformed
-        int id = Integer.parseInt(idField.getText());
-        for (Issue i : IssueMenuGUI.issueManager.getIssueHolder()) {
-            if (i.getId() == id) {
-                resultArea.setText(i.displayDetails());
+        try {
+            int id = Integer.parseInt(idField.getText()); //parsing string to int 
+            for (Issue i : IssueMenuGUI.issueManager.getIssueHolder()) {
+                if (i.getId() == id) {
+                    resultArea.setText(i.displayDetails()); //this will display the details of issues in the result area
+                }
             }
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "ID must be a number."); // number validity check 
         }
     }//GEN-LAST:event_searchBtnActionPerformed
-
+// responsible for delting issues that are selected by the user 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        int id = Integer.parseInt(idField.getText());
-        IssueMenuGUI.issueManager.deleteIssue(id);
-        resultArea.setText("Issue " + id + " deleted.");
+        try {
+            int id = Integer.parseInt(idField.getText());
+            IssueMenuGUI.issueManager.deleteIssue(id);
+            resultArea.setText("Issue " + id + " deleted."); // tells the user the specific issue twith the id they selected is deleted.
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "ID must be a number.");
+        }
     }//GEN-LAST:event_jButton1ActionPerformed
 
     /**

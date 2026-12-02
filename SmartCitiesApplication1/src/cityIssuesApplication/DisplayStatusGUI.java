@@ -4,10 +4,11 @@
  */
 package cityIssuesApplication;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.JOptionPane;
 
 /**
  *
- * @author imnat
+ * @author Nathan Spollen
  */
 public class DisplayStatusGUI extends javax.swing.JFrame {
     
@@ -16,24 +17,24 @@ public class DisplayStatusGUI extends javax.swing.JFrame {
     /**
      * Creates new form DisplayStatusGUI
      */
-    public DisplayStatusGUI() {
+    public DisplayStatusGUI() { 
         initComponents();
         getContentPane().setBackground(new java.awt.Color(179,229,252));
         loadTable();
     }
-    private void loadTable() {
+    private void loadTable() { //
         DefaultTableModel model = (DefaultTableModel) issueTable.getModel();
-        model.setRowCount(0);
+        model.setRowCount(0); // starting a new table from scrtch, ensures no duplication
 
-        for (Issue i : IssueMenuGUI.issueManager.getIssueHolder()) {
+        for (Issue i : IssueMenuGUI.issueManager.getIssueHolder()) { // going through the issues in the array list
             String status;
-            if(i.isResolved()){
+            if(i.isResolved()){ //if is resolved is true status will be inactive 
                 status = "Inactive";
             }
-            else{
+            else{ // if is resolved is false will be active
                 status = "Active";
             }
-            model.addRow(new Object[] { i.getId(), i.getIssueName(),status});
+            model.addRow(new Object[] { i.getId(), i.getIssueName(),status}); // adding rows to the table
             }
         }
     
@@ -143,24 +144,27 @@ public class DisplayStatusGUI extends javax.swing.JFrame {
         addScreen.setVisible(true);
         dispose();
     }//GEN-LAST:event_jButton1ActionPerformed
-
+// this method is handeling the updating of the status "isResolved from activw to in active"
     private void updateBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_updateBtnActionPerformed
-        int id = Integer.parseInt(idField.getText());
-        String newStatus = (String) ActivityComboBox.getSelectedItem();
-        for (Issue i : IssueMenuGUI.issueManager.getIssueHolder()) {
-            if (i.getId() == id) {
-                if (newStatus.equals("Inactive")) {
-                i.setResolved(true);
+        try {
+            int id = Integer.parseInt(idField.getText());
+            String newStatus = (String) ActivityComboBox.getSelectedItem();
+            for (Issue i : IssueMenuGUI.issueManager.getIssueHolder()) {
+                if (i.getId() == id) {
+                    if (newStatus.equals("Inactive")) {
+                        i.setResolved(true);
+                    } else {
+                        i.setResolved(false);
+                    }
                 }
-                else {
-                i.setResolved(false); 
-                }
-            } 
-
-       }
+            }
+            IssueMenuGUI.issueManager.saveToFile(); //saving the data 
+            loadTable(); // callin the load table method refreshing to show status of issues 
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "ID must be a number."); //validity check to make the user know a number is needed 
+        }
        
-        IssueMenuGUI.issueManager.saveToFile();
-        loadTable();
+        
     
 
          
