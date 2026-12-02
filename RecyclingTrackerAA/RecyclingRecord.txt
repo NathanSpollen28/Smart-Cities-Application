@@ -1,0 +1,3 @@
+1 , paper , napkin , 2.1 , 12-11-2121
+2 , paper , napkin , 1.2 , 12-10-2021
+3 , paper , bottle , 12.1 , 12-11-2021
