@@ -3,6 +3,16 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package recyclingtrackeraa;
+// the logo used is from royalty free website credits goes to KRDAN I have pasted the link in my word doc
+import javax.swing.JOptionPane;
+// I have used help from webiste called oracle for better understunding and inspiration for date and time formatting
+// oracle date and time formatter
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+// on the same webister oracle I would help on how to use resover
+//oracle resolver
+import java.time.format.ResolverStyle;
 
 /**
  *
@@ -18,6 +28,12 @@ public class AddRecyclingGUI extends javax.swing.JFrame {
     public AddRecyclingGUI() {
         initComponents();
         getContentPane().setBackground(new java.awt.Color(179,229,252));
+        
+        // adding placeholders here
+        addPlaceholder(txtDetail, "e.g. Newsapaper or bottle");
+        addPlaceholder(txtWeight, " e.g. 2.5 kg ");
+        addPlaceholder(txtDate, "dd-mm-yyyy");
+       
         
     }
 
@@ -38,7 +54,7 @@ public class AddRecyclingGUI extends javax.swing.JFrame {
         btnSavedRec = new javax.swing.JButton();
         btnClear = new javax.swing.JButton();
         btnBack = new javax.swing.JButton();
-        txtMatDet = new javax.swing.JTextField();
+        txtDetail = new javax.swing.JTextField();
         txtWeight = new javax.swing.JTextField();
         txtDate = new javax.swing.JTextField();
         comboPP = new javax.swing.JComboBox<>();
@@ -67,6 +83,7 @@ public class AddRecyclingGUI extends javax.swing.JFrame {
         btnSavedRec.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         btnSavedRec.setForeground(new java.awt.Color(255, 255, 255));
         btnSavedRec.setText("Save Record");
+        btnSavedRec.addActionListener(this::btnSavedRecActionPerformed);
 
         btnClear.setBackground(new java.awt.Color(204, 0, 0));
         btnClear.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
@@ -79,18 +96,15 @@ public class AddRecyclingGUI extends javax.swing.JFrame {
         btnBack.setText("Back");
         btnBack.addActionListener(this::btnBackActionPerformed);
 
-        txtMatDet.setText("newspapers/bottle");
-        txtMatDet.addActionListener(this::txtMatDetActionPerformed);
+        txtDetail.addActionListener(this::txtDetailActionPerformed);
 
-        txtWeight.setText("e.g. 2.0");
-
-        txtDate.setText("dd-mm-yy");
+        txtDate.addActionListener(this::txtDateActionPerformed);
 
         comboPP.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         comboPP.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Paper", "Plastic" }));
         comboPP.addActionListener(this::comboPPActionPerformed);
 
-        lblLogo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/recyclingtrackeraa/logo123.png"))); // NOI18N
+        lblLogo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/recyclingtrackeraa/recyclingLogo.png"))); // NOI18N
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -117,14 +131,14 @@ public class AddRecyclingGUI extends javax.swing.JFrame {
                                     .addGroup(layout.createSequentialGroup()
                                         .addGap(35, 35, 35)
                                         .addComponent(lblTitleAdd, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addGap(0, 171, Short.MAX_VALUE))))
+                                        .addGap(0, 185, Short.MAX_VALUE))))
                             .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(lblWeight, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(lblMatDet, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE))
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                    .addComponent(txtMatDet, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(txtDetail, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(txtWeight, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)))))
                     .addGroup(layout.createSequentialGroup()
                         .addContainerGap()
@@ -141,18 +155,18 @@ public class AddRecyclingGUI extends javax.swing.JFrame {
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
+                .addGap(14, 14, 14)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(14, 14, 14)
-                        .addComponent(lblTitleAdd, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(lblTitleAdd, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(44, 44, 44)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(comboPP, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblMatType)))
                     .addComponent(lblLogo))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(comboPP, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblMatType))
                 .addGap(16, 16, 16)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(txtMatDet, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtDetail, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lblMatDet))
                 .addGap(19, 19, 19)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -167,7 +181,7 @@ public class AddRecyclingGUI extends javax.swing.JFrame {
                     .addComponent(btnClear, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnSavedRec, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(90, Short.MAX_VALUE))
+                .addContainerGap(105, Short.MAX_VALUE))
         );
 
         pack();
@@ -180,17 +194,129 @@ public class AddRecyclingGUI extends javax.swing.JFrame {
     }//GEN-LAST:event_btnBackActionPerformed
 
     private void btnClearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClearActionPerformed
-        // TODO add your handling code here:
+        // clears materila details
+        txtDetail.setText("");
+        
+        // ckeares wieght
+        txtWeight.setText("");
+        
+        // cleare sthe date
+        txtDate.setText("");
+        
+        //resets dropdown
+        comboPP.setSelectedIndex(0);
     }//GEN-LAST:event_btnClearActionPerformed
 
     private void comboPPActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_comboPPActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_comboPPActionPerformed
 
-    private void txtMatDetActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtMatDetActionPerformed
+    private void txtDetailActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtDetailActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_txtMatDetActionPerformed
+    }//GEN-LAST:event_txtDetailActionPerformed
 
+    private void btnSavedRecActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSavedRecActionPerformed
+      try{
+          // gets selected materila from dropdown
+          String material = comboPP.getSelectedItem().toString();
+          
+          // gets the material detail entered by users
+          String detail = txtDetail.getText().trim();
+          
+          double weight = Double.parseDouble(txtWeight.getText().trim());
+          
+          String date = txtDate.getText().trim();
+          
+          // checks if all fields have valid informations
+          
+          if(detail.isEmpty() || date.isEmpty() ||!Double.isFinite(weight) ||weight < 0){
+              JOptionPane.showMessageDialog(this, "Please enter a valid recycling informations!!!");
+              return;
+          }
+          try{
+          DateTimeFormatter format = DateTimeFormatter.ofPattern("dd-MM-uuuu").withResolverStyle(ResolverStyle.STRICT);
+          
+          LocalDate.parse(date,format);
+          
+      }catch(DateTimeParseException e){
+          JOptionPane.showMessageDialog(this, "Please enter a valid date in form of dd-mm-yyyy!!!");
+          return;
+      }
+          RecyclingManager Manager = RecyclingMenuGUI.getManager();
+          
+          // this generate id that is not already used
+          int recordId = 1;
+          
+          while(Manager.searchRecord(recordId) != null){
+              recordId++;
+          }
+          RecyclingRecord record;
+          
+          if(material.equalsIgnoreCase("Paper")){
+              
+              record =  new PaperRecycling(recordId,weight,date,detail);
+              
+          
+      }else if (material.equalsIgnoreCase("Plastic")){
+          
+          record = new plasticRecycling(recordId,weight,date,detail);
+      }else{
+          JOptionPane.showMessageDialog(this, "Please selecte Paper or Plastic.");
+          return;
+      }
+          Manager.addRecord(record);
+          
+          
+          if(!Manager.SaveToFile()){
+              Manager.deleteRecord(recordId);
+              JOptionPane.showMessageDialog(this, "Errror saving to file");
+              return;
+          }
+          
+          // confrims saving of the file
+          JOptionPane.showMessageDialog(this, "Recyclign record is saved!Record Id: " + recordId);
+          
+          //clears fields after saving
+          txtDetail.setText("");
+          txtWeight.setText("");
+          txtDate.setText("");
+          comboPP.setSelectedIndex(0);
+      }catch(NumberFormatException e){
+          JOptionPane.showMessageDialog(this, "Please enter a valid weight!!");
+      }
+      // validates the date format
+      
+    }//GEN-LAST:event_btnSavedRecActionPerformed
+
+    private void txtDateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtDateActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtDateActionPerformed
+    // this method make placeholder for my date,weight,materil
+    public static void addPlaceholder(javax.swing.JTextField field,String placeholder){
+        field.setText(placeholder);
+        field.setForeground(java.awt.Color.GRAY);
+        
+        field.addFocusListener(new java.awt.event.FocusAdapter() {
+            
+            @Override
+            public void focusGained(java.awt.event.FocusEvent e){
+                if(field.getText().equals(placeholder)){
+                    field.setText("");
+                    field.setForeground(java.awt.Color.BLACK);
+                }
+            }
+            @Override
+            public void focusLost(java.awt.event.FocusEvent e){
+                // checks if fiel is left empty
+                if(field.getText().trim().isEmpty()){
+                    // brings bakc placeholder text
+                    field.setText(placeholder);
+                    field.setForeground(java.awt.Color.GRAY);
+            }
+            }
+        });
+        
+    }
     /**
      * @param args the command line arguments
      */
@@ -228,7 +354,7 @@ public class AddRecyclingGUI extends javax.swing.JFrame {
     private javax.swing.JLabel lblTitleAdd;
     private javax.swing.JLabel lblWeight;
     private javax.swing.JTextField txtDate;
-    private javax.swing.JTextField txtMatDet;
+    private javax.swing.JTextField txtDetail;
     private javax.swing.JTextField txtWeight;
     // End of variables declaration//GEN-END:variables
 }

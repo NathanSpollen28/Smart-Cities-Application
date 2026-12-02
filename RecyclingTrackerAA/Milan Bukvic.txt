@@ -1,0 +1,22 @@
+Milan Bukvic
+Student number: 25431402
+
+link to my GitHub account
+
+https://github.com/MilanB05/smart-city-app-y2.git
+this is link for my date time formatter that I took  inspiration from
+
+https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html
+
+this is link for resolver
+
+https://docs.oracle.com/javase/8/docs/api/javax/naming/spi/Resolver.html
+
+image that I used is from royalty free website
+
+https://commons.wikimedia.org/w/index.php?search=recycling+logo&title=Special%3AMediaSearch&type=image
+
+
+
+
+
