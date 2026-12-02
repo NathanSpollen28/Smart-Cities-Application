@@ -6,7 +6,7 @@ package cityIssuesApplication;
 
 /**
  *
- * @author imnat
+ * @author Nathan Spollen 
  */
 public class SmartCitiesApplication1 {
 

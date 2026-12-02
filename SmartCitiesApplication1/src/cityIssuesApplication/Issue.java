@@ -8,7 +8,7 @@ package cityIssuesApplication;
  *
  * @author Nathan Spollen
  */
-public class Issue  {
+public class Issue implements Reportable  {
     protected int id;
     protected String issueName;
     protected String issueDate;
@@ -16,7 +16,7 @@ public class Issue  {
     protected boolean resolved;
     protected String description;
 
-    public Issue(int id, String issueName, String issueDate, String issueLocation, boolean resolved,String description) {
+    public Issue(int id, String issueName, String issueDate, String issueLocation, boolean resolved,String description) { // the main issue which is inherited bu road and urban 
         this.id = id;
         this.issueName = issueName;
         this.issueDate = issueDate;
@@ -78,9 +78,10 @@ public class Issue  {
     }
     
     
+    @Override
     public String displayDetails(){
         
-        String status;
+        String status; //staus of issue check 
         if(resolved == true){
             status = "Inactive";
         }
@@ -92,6 +93,7 @@ public class Issue  {
         return "Issue ID: "+id+"\nName: "+issueName+"\nIssue Date: "+issueDate+"\nLocation: "+issueLocation+"\nStatus: "+status+"\nDescription: "+description;
     
     }
+    @Override
     public String toFileString() {
     return id + "," + issueName + "," + issueDate + "," + issueLocation + "," + resolved + "," + description;
 }

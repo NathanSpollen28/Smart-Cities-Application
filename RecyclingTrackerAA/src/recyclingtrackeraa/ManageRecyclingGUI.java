@@ -4,7 +4,11 @@
  */
 package recyclingtrackeraa;
 
-import java.awt.Color;
+
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.SwingConstants;
+import javax.swing.table.DefaultTableCellRenderer;
 
 /**
  *
@@ -19,8 +23,47 @@ public class ManageRecyclingGUI extends javax.swing.JFrame {
      */
     public ManageRecyclingGUI() {
         initComponents();
+        
+        AddRecyclingGUI.addPlaceholder(txtEnter, "Enter ID");
+        
+        DefaultTableCellRenderer Render = new DefaultTableCellRenderer();
+        Render.setHorizontalAlignment(SwingConstants.LEFT);
+        for(int i = 0; i < tblRecords.getColumnCount(); i++){
+            tblRecords.getColumnModel().getColumn(i).setCellRenderer(Render);
+            
+        }
+            
         getContentPane().setBackground(new java.awt.Color(179,229,252));
+        displayRecords();
     }
+    public void displayRecords(){
+        // this gets table model
+        DefaultTableModel model = (DefaultTableModel) tblRecords.getModel();
+        // removes existing rows
+        model.setRowCount(0);
+        
+        // shared recycling manager
+       RecyclingManager Manager = RecyclingMenuGUI.getManager();
+       
+       // loops through every saved record
+       for (RecyclingRecord record: Manager.getAllRecords()){
+           
+           String detail = "";
+           // gets paper details
+            if (record instanceof PaperRecycling){
+                detail = ((PaperRecycling)record).getPaperType();
+                    // gets plastic details
+            }else if(record instanceof plasticRecycling){
+                detail = ((plasticRecycling) record).getPlasticType();
+       }
+            // adds the reco0rd to the table
+            model.addRow(new Object[]{
+                record.getRecordId(),record.getMaterialType(),detail, record.getWeight(),record.getDate()
+                    
+            });
+    
+       }
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -35,19 +78,18 @@ public class ManageRecyclingGUI extends javax.swing.JFrame {
         txtEnter = new javax.swing.JTextField();
         btnSrc = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        tblRecords = new javax.swing.JTable();
         btnDispALL = new javax.swing.JButton();
         btnDelRec = new javax.swing.JButton();
-        btnShowStats = new javax.swing.JButton();
         btnBack = new javax.swing.JButton();
         lblLogo = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setBackground(new java.awt.Color(0, 0, 0));
 
         lblMngRecyRec.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         lblMngRecyRec.setText("Manage Recycling Records");
 
-        txtEnter.setText("Enter ID");
         txtEnter.addFocusListener(new java.awt.event.FocusAdapter() {
             public void focusGained(java.awt.event.FocusEvent evt) {
                 txtEnterFocusGained(evt);
@@ -64,7 +106,9 @@ public class ManageRecyclingGUI extends javax.swing.JFrame {
         btnSrc.setText("SEARCH");
         btnSrc.addActionListener(this::btnSrcActionPerformed);
 
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        tblRecords.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        tblRecords.setForeground(new java.awt.Color(38, 50, 56));
+        tblRecords.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null},
                 {null, null, null, null, null},
@@ -76,50 +120,45 @@ public class ManageRecyclingGUI extends javax.swing.JFrame {
             }
         ) {
             Class[] types = new Class [] {
-                java.lang.Integer.class, java.lang.String.class, java.lang.String.class, java.lang.Float.class, java.lang.String.class
+                java.lang.Integer.class, java.lang.String.class, java.lang.String.class, java.lang.Double.class, java.lang.String.class
             };
 
             public Class getColumnClass(int columnIndex) {
                 return types [columnIndex];
             }
         });
-        jScrollPane1.setViewportView(jTable1);
+        tblRecords.setGridColor(new java.awt.Color(220, 228, 232));
+        tblRecords.setRowHeight(30);
+        tblRecords.setSelectionBackground(new java.awt.Color(144, 202, 249));
+        jScrollPane1.setViewportView(tblRecords);
 
         btnDispALL.setBackground(new java.awt.Color(0, 204, 0));
         btnDispALL.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btnDispALL.setForeground(new java.awt.Color(255, 255, 255));
         btnDispALL.setText("Display All");
+        btnDispALL.addActionListener(this::btnDispALLActionPerformed);
 
         btnDelRec.setBackground(new java.awt.Color(204, 0, 0));
         btnDelRec.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btnDelRec.setForeground(new java.awt.Color(255, 255, 255));
         btnDelRec.setText("Delete Record");
-
-        btnShowStats.setBackground(new java.awt.Color(0, 204, 0));
-        btnShowStats.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        btnShowStats.setForeground(new java.awt.Color(255, 255, 255));
-        btnShowStats.setText("Show Statistics");
-        btnShowStats.addActionListener(this::btnShowStatsActionPerformed);
+        btnDelRec.addActionListener(this::btnDelRecActionPerformed);
 
         btnBack.setBackground(new java.awt.Color(153, 153, 153));
         btnBack.setText("Back");
         btnBack.addActionListener(this::btnBackActionPerformed);
 
-        lblLogo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/recyclingtrackeraa/logo123.png"))); // NOI18N
+        lblLogo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/recyclingtrackeraa/recyclingLogo.png"))); // NOI18N
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(30, 30, 30)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(btnShowStats, javax.swing.GroupLayout.PREFERRED_SIZE, 201, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnDispALL, javax.swing.GroupLayout.PREFERRED_SIZE, 201, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(40, 40, 40)
+                .addComponent(btnDispALL, javax.swing.GroupLayout.PREFERRED_SIZE, 201, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 199, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnDelRec, javax.swing.GroupLayout.PREFERRED_SIZE, 199, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(btnDelRec, javax.swing.GroupLayout.PREFERRED_SIZE, 199, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(137, 137, 137))
             .addGroup(layout.createSequentialGroup()
                 .addGap(21, 21, 21)
@@ -135,8 +174,12 @@ public class ManageRecyclingGUI extends javax.swing.JFrame {
                                 .addComponent(txtEnter, javax.swing.GroupLayout.PREFERRED_SIZE, 827, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(18, 18, 18)
                                 .addComponent(btnSrc, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addGap(0, 33, Short.MAX_VALUE)))
+                        .addGap(0, 13, Short.MAX_VALUE)))
                 .addContainerGap())
+            .addGroup(layout.createSequentialGroup()
+                .addGap(344, 344, 344)
+                .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 199, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -153,24 +196,56 @@ public class ManageRecyclingGUI extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 241, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(22, 22, 22))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(btnDispALL, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(btnDelRec, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(51, 51, 51)
-                        .addComponent(btnShowStats, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(32, 32, 32))))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnDispALL, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnDelRec, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(62, 62, 62)
+                .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(21, 21, 21))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnSrcActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSrcActionPerformed
-        // TODO add your handling code here:
+       try{
+           // gets id entered by the resident/user
+           int recordId = Integer.parseInt(txtEnter.getText().trim());
+           
+           //gets recycling manager
+           RecyclingManager Manager = RecyclingMenuGUI.getManager();
+           
+           // searches for the entered record
+           RecyclingRecord record = Manager.searchRecord(recordId);
+           
+           // gets JTable 
+           DefaultTableModel model = (DefaultTableModel) tblRecords.getModel();
+           
+           // cleares the table
+           model.setRowCount(0);
+           
+           if(record != null){
+               String Detail = "";
+               
+           // gets correct materila detail
+           if(record instanceof PaperRecycling){
+               Detail = ((PaperRecycling) record).getPaperType();
+           }else if(record instanceof plasticRecycling){
+               Detail = ((plasticRecycling) record).getPlasticType();
+               
+           }
+           // display matching record in the table
+           model.addRow(new Object[]{  record.getRecordId(), record.getMaterialType(),Detail, record.getWeight(), record.getDate()
+                   
+               
+           });
+               
+           }else{
+               JOptionPane.showMessageDialog(this, "No Recyclign record found with this ID: " + recordId);
+           }
+       }catch(NumberFormatException e){
+           JOptionPane.showMessageDialog(this, "Please enter a valid ID!!!");
+       }
     }//GEN-LAST:event_btnSrcActionPerformed
 
     private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
@@ -193,9 +268,57 @@ public class ManageRecyclingGUI extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_txtEnterActionPerformed
 
-    private void btnShowStatsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnShowStatsActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btnShowStatsActionPerformed
+    private void btnDispALLActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDispALLActionPerformed
+        // displays all records
+        displayRecords();
+        
+        // cleares the search field
+        txtEnter.setText("");
+        
+    }//GEN-LAST:event_btnDispALLActionPerformed
+
+    private void btnDelRecActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDelRecActionPerformed
+        try{
+             // gets id entered by the resident/user
+           int recordId = Integer.parseInt(txtEnter.getText().trim());
+           
+           //gets recycling manager
+           RecyclingManager Manager = RecyclingMenuGUI.getManager();
+           
+           // checks if record exists
+           if(Manager.searchRecord(recordId) != null){
+               // asks the resident if he is sure that he wants to delete record
+               int confirm = JOptionPane.showConfirmDialog(this, "Are you sure you want to delete", "Confirm delete", JOptionPane.YES_NO_OPTION);
+               
+               if(confirm == JOptionPane.YES_OPTION){
+                   
+                   // deletes record
+                   Manager.deleteRecord(recordId);
+                   
+                   // this updates the file after deleltiong a record
+                   if(!Manager.SaveToFile()){
+                       JOptionPane.showMessageDialog(this, "Error updating recycling file");
+                       return;
+                   }
+                   
+                   
+                   JOptionPane.showMessageDialog(this,"Record has been deleted");
+                   
+                   // refreshes table
+                   displayRecords();
+                   
+                   // clears serach field
+                   txtEnter.setText("");
+               }
+                
+           }else{
+                   JOptionPane.showMessageDialog(this, "Record not found");
+            
+        }
+           }catch(NumberFormatException e){
+                   JOptionPane.showMessageDialog(this,"Please enter a valid ID!!!");
+                   }         
+    }//GEN-LAST:event_btnDelRecActionPerformed
 
     /**
      * @param args the command line arguments
@@ -226,12 +349,12 @@ public class ManageRecyclingGUI extends javax.swing.JFrame {
     private javax.swing.JButton btnBack;
     private javax.swing.JButton btnDelRec;
     private javax.swing.JButton btnDispALL;
-    private javax.swing.JButton btnShowStats;
     private javax.swing.JButton btnSrc;
+    private javax.swing.JLabel jLabel1;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable jTable1;
     private javax.swing.JLabel lblLogo;
     private javax.swing.JLabel lblMngRecyRec;
+    private javax.swing.JTable tblRecords;
     private javax.swing.JTextField txtEnter;
     // End of variables declaration//GEN-END:variables
 }
