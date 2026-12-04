@@ -4,17 +4,19 @@
  */
 package eventmanagerapp;
 
+import javax.swing.SwingUtilities;
 /**
  *
- * @author legoe
+ * @author Oran King
  */
 public class EventManagerApp {
 
-    /**
-     * @param args the command line arguments
-     */
+  
     public static void main(String[] args) {
         // TODO code application logic here
+        SwingUtilities.invokeLater(() -> {
+            new EventGUI().setVisible(true);
+        });
     }
     
 }
